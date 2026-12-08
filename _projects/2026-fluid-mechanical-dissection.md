@@ -7,4 +7,4 @@ image: /assets/images/flowchart.png
 permalink: /fluid-mechanical-dissection/
 ---
 
-This page is the starting point for my fluid-mechanical dissection. I’ll add the analysis and supporting material here.
+We are doing a fluid mechanical dissection of a weed whacker, specifically the carburetor within the engine.
