@@ -9,6 +9,8 @@ permalink: /fluid-mechanical-dissection/
 
 We are doing a fluid mechanical dissection of a weed whacker, specifically the carburetor within the engine.
 
+Our team—Harrison Cai, Rishabh Dholakia, Timothy Duffy, Pranaav Senthilkumar, and Sadie Shen—divided the disassembly work and slide preparation equally. Sadie Shen assembled both videos.
+
 ## Videos
 
 These videos document the analysis and disassembly of the weed whacker. Use the built-in controls to watch them here, or open the video file directly.
