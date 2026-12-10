@@ -12,25 +12,40 @@ image: /assets/images/torque-wrench-design-cover.png
 
 #### Hand calculation: maximum normal stress and load-point deflection
 
-For the assignment baseline, use T = 600 in-lbf, L = 16 in, h = 0.45 in, b = 0.50 in, and E = 32.0 × 10^6 psi. The handle is modeled as a rectangular cantilever fixed at the drive, with a perpendicular end load.
+Inputs: T = M = 600 in-lbf, L = 26 in, h = 0.40 in, b = 0.75 in, E = 31.3 Mpsi
 
-```text
-P = T / L = 600 / 16 = 37.50 lbf
+Model: a cantilever clamped at the drive end with a lateral end load P at x = L, bending across the width h.
 
-I = b h^3 / 12 = (0.50)(0.45^3) / 12 = 3.7969 × 10^-3 in^4
-S = I / (h / 2) = b h^2 / 6 = 0.016875 in^3
+1. Load
 
-M_max = P L = T = 600 in-lbf
-σ_max = M_max / S = 600 / 0.016875 = 35.56 ksi
+P = T / L = 600 / 26 = 23.08 lbf
 
-δ_L = P L^3 / (3 E I)
-    = (37.50)(16^3) / [3(32.0 × 10^6)(3.7969 × 10^-3)]
-    = 0.4214 in
-```
+2. Section properties
 
-These are the two hand-calculation results requested for the baseline: maximum normal stress of 35.56 ksi and load-point deflection of 0.421 in.
+I = b h³ / 12 = (0.75)(0.40)³ / 12 = 0.00400 in⁴
+
+c = h / 2 = 0.20 in
+
+3. Maximum normal stress
+
+The bending moment is largest at the drive end, M_max = P·L = 600 in-lbf. The stress is highest on the outer faces there.
+
+σ_max = M c / I = (600)(0.20) / 0.00400 = 30,000 psi = 30.0 ksi
+
+Check with the closed form: 6M / (b h²) = 3600 / (0.75 × 0.16) = 30,000 psi ✓
+
+4. Load point deflection
+
+δ = P L³ / (3 E I) = (23.08)(26)³ / [3 (31.3×10⁶)(0.00400)]
+
+= (23.08)(17,576) / 375,600 = 405,600 / 375,600 = 1.08 in
+
+Check with the closed form: M L² / (3 E I) = (600)(676) / 375,600 = 1.08 in ✓
 
 #### FEM results
+
+Max stress: 30213 psi (excluding stress concentrations)
+Deflection: 1.1164 in
 
 ### 5.1.2 Questions
 
