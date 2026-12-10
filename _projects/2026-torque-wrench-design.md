@@ -130,6 +130,29 @@ AISI 4140 is a low-alloy chromium-molybdenum steel. Property ranges are from the
 - 4140 is a low-alloy steel with no inherent corrosion protection, so a coating or plating would likely be needed for long-term use despite the "acceptable" rating.
 - The 34 sfm machining speed is for the quenched and tempered condition, which is hard and machines slowly. Machining before heat treatment would be easier.
 
+#### 5.2.2 Reflection
+
+1. What other environmental, economic, safety, or aesthetic factors would you consider in a design that you were going to manufacture and sell?
+
+For a wrench I planned to sell, I would look at the full life cycle, not just raw material cost. That means the energy and emissions from making and heat treating the steel, the plating or coating needed for corrosion protection (including its environmental impact), and how the wrench is recycled at end of life. Economically, I would consider manufacturing process and volume (machining versus forging), scrap rate, heat treatment cost, tooling, calibration labor, packaging, warranty returns, and how the price compares with competing wrenches. For safety, the biggest issues are calibration accuracy and overload protection, since an inaccurate wrench can cause a fastener to fail on whatever it is tightening. Liability and conformance to standards such as ISO 6789 also matter. Aesthetically and ergonomically, the grip comfort, readability of the scale, weight, balance, and overall feel strongly affect whether people trust and enjoy using the tool. My 26 in handle is also longer than a typical wrench of this rating, so usability and storage would need to be considered.
+
+   
+2. What additional information, knowledge, and skills would you need to acquire to fully design, cost, and manufacture such a torque wrench?
+
+I would need much more detailed knowledge of the loading than my first-cut model uses: real user loading, overload and drop events, and the dynamic and off-axis loads that occur in use. I would also need to design the parts I left out, including the indicator bar, the scale, and the drive-to-handle connection, where stress concentrations are most important. On the materials side, I would need to learn about heat treatment control, fatigue testing and scatter in fatigue data, and corrosion protection. For manufacturing and cost, I would need to learn the relevant processes (forging, machining, heat treating, finishing), tolerancing and GD&T, assembly and calibration methods, and how to build a bill of materials and cost model. I would also need to know the applicable standards, testing requirements, and basic business skills such as supplier selection and quality control.
+
+   
+3. Beyond Google searching and AI queries, and if your job depended on it, how would you acquire the requisite knowledge and skills, and where might you find needed information?
+
+   If my job depended on it, I would start by talking to people who already know the field: experienced engineers and machinists at my company, manufacturers' process engineers, and suppliers, who are often willing to share practical knowledge. I would study the primary sources, including the ISO 6789 standard for torque tools, ASM Handbooks and Dowling-type textbooks for fatigue and fracture, and journal papers and patents on torque wrench designs. I would take apart commercial wrenches to see how they are built, and I would build and test prototypes, including fatigue and calibration testing, to check my analysis. Beyond that, I would take targeted short courses or professional training (for example on GD&T, heat treatment, or design for manufacturing), visit a factory, and ask for design reviews from more senior engineers before committing to a design.
+
+   
+4. As you consider these questions, why do you think lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?
+
+Engineering knowledge keeps changing as new materials, manufacturing methods, software tools, and standards appear, and a degree only covers the starting point. Each new project also tends to require knowledge that I did not learn in class, as this design project showed when it combined materials selection, fracture, fatigue, CAD, and FEM in one problem. Engineers are also responsible for safety, so out-of-date or incomplete knowledge can cause real harm. I plan to keep learning by seeking out projects that stretch me, finding mentors, reading standards and technical literature in my field, and taking courses or certifications when I hit a gap. I also want to build a habit of documenting what I learn on each project, such as in a portfolio like this one, and to check my own work against testing and other engineers' reviews instead of relying on calculations alone.
+   
+
+
 #### MATLAB calculation code
 
 This script calculates beam stress and deflection, yield, fracture and fatigue safety factors, allowable torque limits, the governing torque, and estimated mass and material cost for the selected design.
@@ -227,25 +250,3 @@ end
 
 </code></pre>
 </details>
-
-### 5.2.2 Reflection
-
-1. What other environmental, economic, safety, or aesthetic factors would you consider in a design that you were going to manufacture and sell?
-
-For a wrench I planned to sell, I would look at the full life cycle, not just raw material cost. That means the energy and emissions from making and heat treating the steel, the plating or coating needed for corrosion protection (including its environmental impact), and how the wrench is recycled at end of life. Economically, I would consider manufacturing process and volume (machining versus forging), scrap rate, heat treatment cost, tooling, calibration labor, packaging, warranty returns, and how the price compares with competing wrenches. For safety, the biggest issues are calibration accuracy and overload protection, since an inaccurate wrench can cause a fastener to fail on whatever it is tightening. Liability and conformance to standards such as ISO 6789 also matter. Aesthetically and ergonomically, the grip comfort, readability of the scale, weight, balance, and overall feel strongly affect whether people trust and enjoy using the tool. My 26 in handle is also longer than a typical wrench of this rating, so usability and storage would need to be considered.
-
-   
-2. What additional information, knowledge, and skills would you need to acquire to fully design, cost, and manufacture such a torque wrench?
-
-I would need much more detailed knowledge of the loading than my first-cut model uses: real user loading, overload and drop events, and the dynamic and off-axis loads that occur in use. I would also need to design the parts I left out, including the indicator bar, the scale, and the drive-to-handle connection, where stress concentrations are most important. On the materials side, I would need to learn about heat treatment control, fatigue testing and scatter in fatigue data, and corrosion protection. For manufacturing and cost, I would need to learn the relevant processes (forging, machining, heat treating, finishing), tolerancing and GD&T, assembly and calibration methods, and how to build a bill of materials and cost model. I would also need to know the applicable standards, testing requirements, and basic business skills such as supplier selection and quality control.
-
-   
-3. Beyond Google searching and AI queries, and if your job depended on it, how would you acquire the requisite knowledge and skills, and where might you find needed information?
-
-   If my job depended on it, I would start by talking to people who already know the field: experienced engineers and machinists at my company, manufacturers' process engineers, and suppliers, who are often willing to share practical knowledge. I would study the primary sources, including the ISO 6789 standard for torque tools, ASM Handbooks and Dowling-type textbooks for fatigue and fracture, and journal papers and patents on torque wrench designs. I would take apart commercial wrenches to see how they are built, and I would build and test prototypes, including fatigue and calibration testing, to check my analysis. Beyond that, I would take targeted short courses or professional training (for example on GD&T, heat treatment, or design for manufacturing), visit a factory, and ask for design reviews from more senior engineers before committing to a design.
-
-   
-4. As you consider these questions, why do you think lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?
-
-Engineering knowledge keeps changing as new materials, manufacturing methods, software tools, and standards appear, and a degree only covers the starting point. Each new project also tends to require knowledge that I did not learn in class, as this design project showed when it combined materials selection, fracture, fatigue, CAD, and FEM in one problem. Engineers are also responsible for safety, so out-of-date or incomplete knowledge can cause real harm. I plan to keep learning by seeking out projects that stretch me, finding mentors, reading standards and technical literature in my field, and taking courses or certifications when I hit a gap. I also want to build a habit of documenting what I learn on each project, such as in a portfolio like this one, and to check my own work against testing and other engineers' reviews instead of relying on calculations alone.
-   
