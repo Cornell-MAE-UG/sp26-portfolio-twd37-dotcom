@@ -16,7 +16,7 @@ The detailed LaTeX calculations for both the assignment baseline and the selecte
 
 [Open or download the complete hand calculations (PDF)](../../assets/torque-wrench-hand-calculations.pdf) · [LaTeX source](../../assets/torque-wrench-hand-calculations.tex)
 
-<iframe src="../../assets/torque-wrench-hand-calculations.pdf" title="Torque wrench hand calculations" width="100%" height="850" style="border: 1px solid #ccc;"></iframe>
+<iframe src="../../assets/torque-wrench-hand-calculations.pdf#view=FitH" title="Torque wrench hand calculations" width="100%" height="850" style="border: 1px solid #d1d5db; border-radius: 6px;" loading="lazy"></iframe>
 
 #### FEM results
 
@@ -39,6 +39,18 @@ The detailed LaTeX calculations for both the assignment baseline and the selecte
 | Fully reversed fatigue factor of safety | ≥ 1.50 | 2.75 | Pass |
 
 The first-cut allowable torque is 608.4 in-lbf, governed by fracture. The estimated end force at 600 in-lbf is 23.25 lbf. The idealized beam plus square extrusion has an estimated mass of 2.73 lb and material cost of $2.03; the estimate excludes blends and other CAD details. See the LaTeX calculations above for substitutions and assumptions.
+
+#### MATLAB calculation code
+
+This MATLAB script uses the selected dimensions and 4140 material inputs to calculate beam stress and deflection, yield/fracture/fatigue safety factors, allowable torque limits, the governing torque, and an estimated mass and material cost.
+
+[Open or download the MATLAB script](../../assets/socket_wrench_beam_design.m)
+
+<details>
+<summary>View MATLAB source</summary>
+
+<iframe src="../../assets/socket_wrench_beam_design.m" title="MATLAB torque wrench calculation source" width="100%" height="720" style="border: 1px solid #d1d5db; border-radius: 6px;" loading="lazy"></iframe>
+</details>
 
 #### 1. CAD images with key dimensions
 
