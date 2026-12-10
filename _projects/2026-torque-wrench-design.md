@@ -134,180 +134,96 @@ AISI 4140 is a low-alloy chromium-molybdenum steel. Property ranges are from the
 
 This script calculates beam stress and deflection, yield, fracture and fatigue safety factors, allowable torque limits, the governing torque, and estimated mass and material cost for the selected design.
 
-[Download MATLAB script (.m)](../../assets/socket_wrench_beam_design.m) · [View plain-text code](../../assets/socket_wrench_beam_design.txt)
-
 <details>
 <summary>View MATLAB source</summary>
 <pre><code class="language-matlab">
-%% Torque wrench beam design calculator
-% Edit the USER INPUTS section, then run this script.
-% It evaluates a simple rectangular cantilever under bending and reports:
-%   - load-point deflection and maximum bending stress at the applied torque
-%   - strength, fracture, and fully reversed fatigue safety factors
-%   - allowable torque from each criterion and the governing combined limit
-%   - weight, material cost, and material-selection notes
-%
-% Model assumptions: straight prismatic rectangular handle, end force
-% perpendicular to the handle, fixed at the drive, small-deflection
-% Euler-Bernoulli beam theory. h is the section depth in the bending direction;
-% b is the other cross-section dimension. The drive stress concentration,
-% shear, drive compliance, and detailed CAD/FEM effects are not included.
-
+%% MAE 3270 Last HW - Torque wrench hand calculations
+% Cantilever handle (b thick x h wide, length L), load P = M/L at the free end,
+% bending in the direction of the width h.  Units: inches, pounds, psi.
 clear; clc;
 
-%% USER INPUTS - direct-drive layout for existing 26 in Fusion handle
-% Loads and dimensions
-T_applied = 600;       % maximum torque / fully reversed torque amplitude [in-lbf]
-L_total = 26;          % existing handle length; load is applied at far end [in]
-drive_size = 3/8;      % square drive cross-section [in]
-drive_projection = 0.40; % upward extrusion height from handle face [in]
-drive_center_from_root = drive_size/2; % square footprint starts at handle root [in]
-L = L_total - drive_center_from_root; % drive axis to end load point [in]
-h = 0.30;              % handle width / bending depth [in]
-b = 1.22;              % handle thickness / other section dimension [in]
-
-% Material mechanical properties
-E = 31.3e6;             % Young's modulus [psi], upper end of Granta range
-nu = 0.29;              % Poisson's ratio [-] (recorded; not used in beam equations)
-sigma_strength = 186e3; % conservative lower-bound yield strength [psi]
-strength_basis = 'yield strength'; % 4140 is treated as ductile here
-KIc = 26.4e3;           % conservative lower end of Granta range [psi*sqrt(in)]
-
-% Failure criteria and safety factors
-X_strength = 2.0;       % required strength safety factor [-]
-a_crack = 0.04;         % assumed edge crack depth at max tensile stress [in]
-XK = 2.0;               % required fracture safety factor [-]
-Q_edge_bending = 1.12;  % edge-crack bending geometry factor for a/h &lt;= 0.3 [-]
-Sf_fully_reversed = 90e3; % conservative graph estimate at 10^5 cycles, R = -1 [psi]
-N_fatigue = 1e5;        % service life associated with fatigue strength [cycles]
-XS = 1.5;               % required fatigue stress safety factor [-]
-
-% Material selection data (informational fields from Granta)
-rho = 0.285;            % upper end of Granta density range [lb/in^3]
-cost_per_lb = 0.744;    % upper end of Granta price range [USD/lb]
+%% ---------------- Inputs (final design: AISI 4140) ----------------
+name   = 'AISI 4140 (oil quenched, 315 C temper)';
+M      = 600;       % rated torque (in-lbf)
+L      = 26;        % drive to load point (in)
+h      = 0.40;      % width, the bending depth (in)
+b      = 0.75;      % thickness (in)
+E      = 31.3E6;    % Young's modulus (psi), conservative end of 30.2-31.3 Mpsi
+nu     = 0.29;      % Poisson's ratio (not used in the hand calcs)
+su     = 186.E3;    % yield strength (psi), low end of 186-229 ksi (ductile steel)
+KIC    = 26.4E3;    % fracture toughness (psi*sqrt(in)), low end of 26.4-49.1 ksi*sqrt(in)
+sfat   = 90.E3;     % fatigue strength, 1e5 cycles, R = -1 (psi), read from Granta graph
+rho    = 0.285;     % density (lb/in^3), upper end of 0.282-0.285
+cost   = 0.744;     % $/lb, upper end of $0.494-$0.744
 recyclable = 'yes';
 fresh_water_resistance = 'acceptable';
 machinability = '34 sfm (Granta machining speed)';
 
-% Optional ergonomic force target, retained from the earlier HW 11 problem
-P_human_max = 50;       % selected maximum user force [lbf]
+% Requirements
+defl_req = 1.0;     % minimum load point deflection (in)
+Xo_req   = 2.0;     % strength safety factor
+XK_req   = 2.0;     % crack growth safety factor
+XS_req   = 1.5;     % fatigue safety factor
+a        = 0.04;    % assumed crack depth (in)
+Y        = 1.12;    % edge-crack geometry factor (single edge crack, a << h)
 
-%% Input validation
-if any([L, L_total, drive_size, drive_projection, h, b, E, sigma_strength, KIc, a_crack, X_strength, XK, XS] &lt;= 0)
-    error('Lengths, properties, crack depth, and safety factors must be positive.');
-end
-if L_total &lt; L
-    error('Total handle length L_total must reach beyond the load point L.');
-end
-if drive_size &gt; L_total || drive_size &gt; b
-    error('The square drive footprint must fit on the broad face at the handle end.');
-end
-if a_crack &gt;= h
-    error('Crack depth must be smaller than the section depth h.');
-end
-if a_crack/h &gt; 0.3
-    error('Q_edge_bending = 1.12 is used here only for a_crack/h &lt;= 0.3.');
-end
-if T_applied &lt; 0 || Sf_fully_reversed &lt;= 0 || rho &lt;= 0 || cost_per_lb &lt; 0
-    error('Torque must be nonnegative; fatigue strength and density positive; cost nonnegative.');
-end
+%% ---------------- Stress and deflection ----------------
+P      = M/L;                     % end load (lbf)
+I      = b*h^3/12;                % second moment of area (in^4)
+c      = h/2;                     % distance to extreme fiber (in)
+sigma  = M*c/I;                   % max normal stress = 6M/(b h^2) (psi)
+delta  = P*L^3/(3*E*I);           % tip deflection = M L^2/(3 E I) (in)
 
-%% Section properties
-I = b*h^3/12;           % second moment of area [in^4]
-c = h/2;                % outer-fiber distance from neutral axis [in]
-S = I/c;                % section modulus [in^3]
+%% ---------------- Safety factors ----------------
+Xo = su/sigma;                            % strength
+K  = Y*sigma*sqrt(pi*a);                  % stress intensity factor (psi*sqrt(in))
+XK = KIC/K;                               % crack growth
+XS = sfat/sigma;                          % fatigue (fully reversed, so amplitude = sigma)
 
-%% Applied-load response
-% For a perpendicular end force, T = P*L and root bending moment equals T.
-P_applied = T_applied/L;                  % force amplitude [lbf]
-sigma_applied = T_applied/S;              % maximum normal stress amplitude [psi]
-delta_applied = P_applied*L^3/(3*E*I);    % load-point deflection amplitude [in]
+%% ---------------- Weight and cost ----------------
+weight = rho*b*h*L;                       % lb
+matcost = weight*cost;                    % USD
 
-% Safety factors at the applied torque amplitude
-FoS_strength_applied = sigma_strength/abs(sigma_applied);
-KI_applied = Q_edge_bending*abs(sigma_applied)*sqrt(pi*a_crack);
-FoS_fracture_applied = KIc/KI_applied;
-FoS_fatigue_applied = Sf_fully_reversed/abs(sigma_applied);
+%% ---------------- Report ----------------
+chk = @(ok) char(ifelse(ok, 'PASS', 'FAIL'));
+fprintf('Material: %s\n\n', name);
+fprintf('Stress and deflection analysis\n');
+fprintf('  load point deflection = %.3f in   [%s, need >= %.2f]\n', delta, chk(delta>=defl_req), defl_req);
+fprintf('  max normal stress     = %.2f ksi\n\n', sigma/1e3);
+fprintf('Safety factor results\n');
+fprintf('  strength     = %.2f   [%s, need >= %.1f]\n', Xo, chk(Xo>=Xo_req), Xo_req);
+fprintf('  crack growth = %.2f   [%s, need >= %.1f]\n', XK, chk(XK>=XK_req), XK_req);
+fprintf('  fatigue      = %.2f   [%s, need >= %.1f]\n\n', XS, chk(XS>=XS_req), XS_req);
+fprintf('Environmental and economic factors\n');
+fprintf('  weight = %.2f lb\n  material cost = $%.2f\n', weight, matcost);
+fprintf('  recyclable: %s\n  fresh water resistance: %s\n  machinability: %s\n', ...
+        recyclable, fresh_water_resistance, machinability);
 
-%% Allowable torque from each criterion
-% Linear-elastic bending makes stress proportional to torque.
-sigma_allow_strength = sigma_strength/X_strength;
-T_allow_strength = sigma_allow_strength*S; % [in-lbf]
-
-KI_allow = KIc/XK;
-sigma_allow_fracture = KI_allow/(Q_edge_bending*sqrt(pi*a_crack));
-T_allow_fracture = sigma_allow_fracture*S; % [in-lbf]
-
-sigma_allow_fatigue = Sf_fully_reversed/XS;
-T_allow_fatigue = sigma_allow_fatigue*S; % fully reversed amplitude [in-lbf]
-
-T_allow_combined = min([T_allow_strength, T_allow_fracture, T_allow_fatigue]);
-P_allow_combined = T_allow_combined/L;
-delta_allow_combined = P_allow_combined*L^3/(3*E*I);
-
-%% Weight and material cost
-volume = L_total*b*h + drive_size^2*drive_projection; % handle plus square extrusion [in^3]
-weight = rho*volume;               % [lb]
-material_cost = weight*cost_per_lb; % [USD]
-
-%% Optional ergonomic handle length for selected force target
-if P_human_max &gt; 0
-    L_for_human_force = T_applied/P_human_max; % [in] at the currently entered torque
-else
-    L_for_human_force = NaN;
+%% ---------------- Optional: sweep h and b to find designs that pass ----------------
+% Set do_sweep = true to list passing (b,h) pairs for the material above (at the L above).
+do_sweep = false;
+if do_sweep
+    hs = 0.375:0.005:1.0;  bs = 0.20:0.05:2.0;   % h kept >= 3/8 in to hold the drive
+    best = [];
+    for hh = hs
+        for bb = bs
+            Ii = bb*hh^3/12;  s = M*(hh/2)/Ii;  d = M*L^2/(3*E*Ii);
+            ok = d>=defl_req && su/s>=Xo_req && KIC/(Y*s*sqrt(pi*a))>=XK_req && sfat/s>=XS_req;
+            if ok, best(end+1,:) = [bb hh d s rho*bb*hh*L]; end %#ok<SAGROW>
+        end
+    end
+    if isempty(best), disp('No passing (b,h) found for this material.');
+    else
+        best = sortrows(best,5);  % lightest first
+        disp('   b(in)   h(in)  defl(in)  stress(psi)  weight(lb)');
+        disp(best(1:min(10,end),:));
+    end
 end
 
-%% Results
-fprintf('TORQUE WRENCH BEAM DESIGN RESULTS\n');
-fprintf('Material strength basis: %s\n', strength_basis);
-fprintf('Applied torque amplitude: %.2f in-lbf (%.2f ft-lbf)\n', ...
-    T_applied, T_applied/12);
-fprintf('Geometry: load span L = %.3f in, total length = %.3f in, h = %.3f in, b = %.3f in\n', ...
-    L, L_total, h, b);
-fprintf('Drive: %.3f in square, %.3f in upward extrusion; load is at handle end\n', ...
-    drive_size, drive_projection);
-fprintf('Section properties: I = %.7g in^4, S = %.7g in^3\n', I, S);
-fprintf('Applied force amplitude: %.3f lbf\n', P_applied);
-fprintf('Load-point deflection amplitude: %.4f in\n', delta_applied);
-fprintf('Maximum normal stress amplitude: %.3f ksi\n', sigma_applied/1000);
-
-fprintf('\nSAFETY FACTORS AT APPLIED TORQUE\n');
-fprintf('Strength (%s): %.3f (required %.2f)\n', ...
-    strength_basis, FoS_strength_applied, X_strength);
-fprintf('Fracture: %.3f (required %.2f), a = %.4f in, KI = %.3f ksi*sqrt(in)\n', ...
-    FoS_fracture_applied, XK, a_crack, KI_applied/1000);
-fprintf('Fully reversed fatigue: %.3f (required %.2f) at %.3g cycles, R = -1\n', ...
-    FoS_fatigue_applied, XS, N_fatigue);
-
-fprintf('\nALLOWABLE TORQUE AMPLITUDES\n');
-fprintf('Strength limit: %.2f in-lbf\n', T_allow_strength);
-fprintf('Fracture limit: %.2f in-lbf\n', T_allow_fracture);
-fprintf('Fatigue limit: %.2f in-lbf\n', T_allow_fatigue);
-fprintf('Combined governing limit: %.2f in-lbf (%.2f ft-lbf)\n', ...
-    T_allow_combined, T_allow_combined/12);
-fprintf('At combined limit: force amplitude = %.3f lbf; deflection amplitude = %.4f in\n', ...
-    P_allow_combined, delta_allow_combined);
-
-fprintf('\nMATERIAL SELECTION DATA\n');
-fprintf('Weight (handle plus square drive, excluding blends): %.3f lb\n', weight);
-fprintf('Material cost estimate: $%.2f\n', material_cost);
-fprintf('Recyclable: %s; fresh-water resistance: %s; machinability: %s\n', ...
-    recyclable, fresh_water_resistance, machinability);
-
-if P_human_max &gt; 0
-    fprintf('\nAt a selected force limit of %.2f lbf, handle length for %.2f in-lbf is %.2f in\n', ...
-        P_human_max, T_applied, L_for_human_force);
+%% Local helper (script-file local function; needs R2016b+)
+function out = ifelse(cond, a, b)
+    if cond, out = a; else, out = b; end
 end
-
-%% Optional sensitivity to assumed crack depth
-% Uncomment to print fracture-limited torque for several crack depths.
-% a_sweep = [0.005 0.01 0.02 0.04 0.08]; % [in]
-% T_fracture_sweep = (KIc./(XK*Q_edge_bending.*sqrt(pi*a_sweep)))*S;
-% fprintf('\nCrack depth [in]     Fracture-limited torque [in-lbf]\n');
-% for k = 1:numel(a_sweep)
-%     fprintf('   %8.4f                    %9.2f\n', a_sweep(k), T_fracture_sweep(k));
-% end
-
 
 </code></pre>
 </details>
