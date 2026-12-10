@@ -16,17 +16,17 @@ Inputs: T = M = 600 in-lbf, L = 26 in, h = 0.40 in, b = 0.75 in, E = 31.3 Mpsi
 
 Model: a cantilever clamped at the drive end with a lateral end load P at x = L, bending across the width h.
 
-1. Load
+**Step 1: Load**
 
 P = T / L = 600 / 26 = 23.08 lbf
 
-2. Section properties
+**Step 2: Section properties**
 
 I = b h³ / 12 = (0.75)(0.40)³ / 12 = 0.00400 in⁴
 
 c = h / 2 = 0.20 in
 
-3. Maximum normal stress
+**Step 3: Maximum normal stress**
 
 The bending moment is largest at the drive end, M_max = P·L = 600 in-lbf. The stress is highest on the outer faces there.
 
@@ -34,7 +34,7 @@ The bending moment is largest at the drive end, M_max = P·L = 600 in-lbf. The s
 
 Check with the closed form: 6M / (b h²) = 3600 / (0.75 × 0.16) = 30,000 psi ✓
 
-4. Load point deflection
+**Step 4: Load point deflection**
 
 δ = P L³ / (3 E I) = (23.08)(26)³ / [3 (31.3×10⁶)(0.00400)]
 
@@ -50,13 +50,13 @@ Deflection: 1.1164 in
 
 ### 5.1.2 Questions
 
-1. How do the FEM and hand-calculated maximum normal stresses compare? If they differ significantly, why?
+**Question 1.** How do the FEM and hand-calculated maximum normal stresses compare? If they differ significantly, why?
 
 The hand-calculated maximum normal stress was 30.0 ksi, found from σ = Mc/I = 6M/(bh²) at the outer fibers of the handle at the drive end, where the bending moment is largest. The FEM gave 30.2 ksi, a difference of less than 1%, so the two agree very well. This is expected because the handle is a long, slender beam (L/h ≈ 65), where Euler-Bernoulli beam theory is very accurate. The small remaining difference likely comes from effects the hand model ignores: discretization error in the mesh, a slight local stress concentration where the handle meets the drive, and the constraint the clamped boundary places on cross-section warping. Because the discrepancy is so small, the hand calculation is a reliable basis for sizing the design.
 
-2. How do the FEM and hand-calculated displacements compare? If they differ, why?
+**Question 2.** How do the FEM and hand-calculated displacements compare? If they differ, why?
 
-The hand-calculated load point deflection was 1.08 in, from δ = PL³/(3EI), while the FEM gave about 1.11 in. This is about 3% higher, so the FEM model is slightly more compliant than the idealized cantilever. The hand model assumes a perfectly rigid clamp at the root, but in the FEM the handle is held through the 3/8 in drive post, which is narrower than the handle and clamped only over its upper 0.4 in. This allows a small amount of rotation at the root, which the long 26 in lever arm magnifies at the tip. Deflection also scales with L³, so a small difference in effective length between the hand model and the CAD geometry could account for part of the gap. Shear deformation, which beam theory neglects, contributes only about 0.0002 in and is negligible. Both methods show that the design exceeds the 1 in deflection requirement.
+The hand-calculated load point deflection was 1.08 in, from δ = PL³/(3EI), while the FEM gave 1.12 in. This is about 3.4% higher, so the FEM model is slightly more compliant than the idealized cantilever. The hand model assumes a perfectly rigid clamp at the root, but in the FEM the handle is held through the 3/8 in drive post, which is narrower than the handle and clamped only over its upper 0.4 in. This allows a small amount of rotation at the root, which the long 26 in lever arm magnifies at the tip. Deflection also scales with L³, so a small difference in effective length between the hand model and the CAD geometry could account for part of the gap. Shear deformation, which beam theory neglects, contributes only about 0.0002 in and is negligible. Both methods show that the design exceeds the 1 in deflection requirement.
 
 ## 5.2 Your Design
 
@@ -66,10 +66,9 @@ The hand-calculated load point deflection was 1.08 in, from δ = PL³/(3EI), whi
 ![CAD]({{ "assets/images/cad.png" | relative_url }}){: style="width: 600px; height: auto;" }
 ![DIMs]({{ "assets/images/dims.png" | relative_url }}){: style="width: 600px; height: auto;" }
 
-
 #### 2. Material used and relevant properties
 
-### Material: AISI 4140 steel (oil quenched, tempered at 315 °C)
+**Material: AISI 4140 steel (oil quenched, tempered at 315 °C)**
 
 AISI 4140 is a low-alloy chromium-molybdenum steel. Property ranges are from the Granta database for the oil-quenched, 315 °C temper condition (not quenched and annealed). Where Granta gives a range, I used the conservative end for the design checks.
 
@@ -128,36 +127,32 @@ AISI 4140 is a low-alloy chromium-molybdenum steel. Property ranges are from the
 - 4140 is a low-alloy steel with no inherent corrosion protection, so a coating or plating would likely be needed for long-term use despite the "acceptable" rating.
 - The 34 sfm machining speed is for the quenched and tempered condition, which is hard and machines slowly. Machining before heat treatment would be easier.
 
-#### 5.2.2 Reflection
+### 5.2.2 Reflection
 
-1. What other environmental, economic, safety, or aesthetic factors would you consider in a design that you were going to manufacture and sell?
+**Reflection 1.** What other environmental, economic, safety, or aesthetic factors would you consider in a design that you were going to manufacture and sell?
 
 For a wrench I planned to sell, I would look at the full life cycle, not just raw material cost. That means the energy and emissions from making and heat treating the steel, the plating or coating needed for corrosion protection (including its environmental impact), and how the wrench is recycled at end of life. Economically, I would consider manufacturing process and volume (machining versus forging), scrap rate, heat treatment cost, tooling, calibration labor, packaging, warranty returns, and how the price compares with competing wrenches. For safety, the biggest issues are calibration accuracy and overload protection, since an inaccurate wrench can cause a fastener to fail on whatever it is tightening. Liability and conformance to standards such as ISO 6789 also matter. Aesthetically and ergonomically, the grip comfort, readability of the scale, weight, balance, and overall feel strongly affect whether people trust and enjoy using the tool. My 26 in handle is also longer than a typical wrench of this rating, so usability and storage would need to be considered.
 
-   
-2. What additional information, knowledge, and skills would you need to acquire to fully design, cost, and manufacture such a torque wrench?
+**Reflection 2.** What additional information, knowledge, and skills would you need to acquire to fully design, cost, and manufacture such a torque wrench?
 
 I would need much more detailed knowledge of the loading than my first-cut model uses: real user loading, overload and drop events, and the dynamic and off-axis loads that occur in use. I would also need to design the parts I left out, including the indicator bar, the scale, and the drive-to-handle connection, where stress concentrations are most important. On the materials side, I would need to learn about heat treatment control, fatigue testing and scatter in fatigue data, and corrosion protection. For manufacturing and cost, I would need to learn the relevant processes (forging, machining, heat treating, finishing), tolerancing and GD&T, assembly and calibration methods, and how to build a bill of materials and cost model. I would also need to know the applicable standards, testing requirements, and basic business skills such as supplier selection and quality control.
 
-   
-3. Beyond Google searching and AI queries, and if your job depended on it, how would you acquire the requisite knowledge and skills, and where might you find needed information?
+**Reflection 3.** Beyond Google searching and AI queries, and if your job depended on it, how would you acquire the requisite knowledge and skills, and where might you find needed information?
 
 If my job depended on it, I would start by talking to people who already know the field: experienced engineers and machinists at my company, manufacturers' process engineers, and suppliers, who are often willing to share practical knowledge. I would study the primary sources, including the ISO 6789 standard for torque tools, ASM Handbooks and Dowling-type textbooks for fatigue and fracture, and journal papers and patents on torque wrench designs. I would take apart commercial wrenches to see how they are built, and I would build and test prototypes, including fatigue and calibration testing, to check my analysis. Beyond that, I would take targeted short courses or professional training (for example on GD&T, heat treatment, or design for manufacturing), visit a factory, and ask for design reviews from more senior engineers before committing to a design.
 
-   
-4. As you consider these questions, why do you think lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?
+**Reflection 4.** As you consider these questions, why do you think lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?
 
 Engineering knowledge keeps changing as new materials, manufacturing methods, software tools, and standards appear, and a degree only covers the starting point. Each new project also tends to require knowledge that I did not learn in class, as this design project showed when it combined materials selection, fracture, fatigue, CAD, and FEM in one problem. Engineers are also responsible for safety, so out-of-date or incomplete knowledge can cause real harm. I plan to keep learning by seeking out projects that stretch me, finding mentors, reading standards and technical literature in my field, and taking courses or certifications when I hit a gap. I also want to build a habit of documenting what I learn on each project, such as in a portfolio like this one, and to check my own work against testing and other engineers' reviews instead of relying on calculations alone.
-   
-
 
 #### MATLAB calculation code
 
-This script calculates beam stress and deflection, yield, fracture and fatigue safety factors, allowable torque limits, the governing torque, and estimated mass and material cost for the selected design.
+This script calculates beam stress and deflection, the strength, crack growth, and fatigue safety factors, and the estimated weight and material cost for the selected design.
 
-<details>
+<details markdown="1">
 <summary>View MATLAB source</summary>
-<pre><code class="language-matlab">
+
+```matlab
 %% MAE 3270 Last HW - Torque wrench hand calculations
 % Cantilever handle (b thick x h wide, length L), load P = M/L at the free end,
 % bending in the direction of the width h.  Units: inches, pounds, psi.
@@ -245,6 +240,6 @@ end
 function out = ifelse(cond, a, b)
     if cond, out = a; else, out = b; end
 end
+```
 
-</code></pre>
 </details>
