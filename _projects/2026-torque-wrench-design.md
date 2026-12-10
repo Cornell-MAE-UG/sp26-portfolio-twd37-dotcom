@@ -45,7 +45,10 @@ Check with the closed form: M L² / (3 E I) = (600)(676) / 375,600 = 1.08 in ✓
 #### FEM results
 
 Max stress: 30213 psi (excluding stress concentrations)
+![Stress]({{ "/assets/images/stress.jpg" | relative_url }}){: style="width: 600px; height: auto;" }
+
 Deflection: 1.1164 in
+![Deflection]({{ "/assets/images/deflection.png" | relative_url }}){: style="width: 600px; height: auto;" }
 
 ### 5.1.2 Questions
 
