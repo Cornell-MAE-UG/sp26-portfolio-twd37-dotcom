@@ -10,13 +10,25 @@ image: /assets/images/torque-wrench-design-cover.png
 
 ### 5.1.1 Results
 
-#### Hand-calculation results
+#### Hand calculation: maximum normal stress and load-point deflection
 
-The detailed LaTeX calculations for both the assignment baseline and the selected design are available below. The baseline hand calculation gives a maximum nominal stress of 35.56 ksi and load-point deflection of 0.421 in, reproducing the assignment sample.
+For the assignment baseline, use T = 600 in-lbf, L = 16 in, h = 0.45 in, b = 0.50 in, and E = 32.0 × 10^6 psi. The handle is modeled as a rectangular cantilever fixed at the drive, with a perpendicular end load.
 
-[Open or download the complete hand calculations (PDF)](../../assets/torque-wrench-hand-calculations.pdf) · [LaTeX source](../../assets/torque-wrench-hand-calculations.tex)
+```text
+P = T / L = 600 / 16 = 37.50 lbf
 
-<iframe src="../../assets/torque-wrench-hand-calculations.pdf#view=FitH" title="Torque wrench hand calculations" width="100%" height="850" style="border: 1px solid #d1d5db; border-radius: 6px;" loading="lazy"></iframe>
+I = b h^3 / 12 = (0.50)(0.45^3) / 12 = 3.7969 × 10^-3 in^4
+S = I / (h / 2) = b h^2 / 6 = 0.016875 in^3
+
+M_max = P L = T = 600 in-lbf
+σ_max = M_max / S = 600 / 0.016875 = 35.56 ksi
+
+δ_L = P L^3 / (3 E I)
+    = (37.50)(16^3) / [3(32.0 × 10^6)(3.7969 × 10^-3)]
+    = 0.4214 in
+```
+
+These are the two hand-calculation results requested for the baseline: maximum normal stress of 35.56 ksi and load-point deflection of 0.421 in.
 
 #### FEM results
 
@@ -29,20 +41,21 @@ The detailed LaTeX calculations for both the assignment baseline and the selecte
 
 ### 5.2.1 Results
 
-#### Hand-calculation summary at the rated torque of 600 in-lbf
+#### 1. CAD images with key dimensions
 
-| Criterion | Required | Hand result | Check |
-|---|---:|---:|---|
-| Load-point deflection | ≥ 1.00 in | 1.551 in | Pass |
-| Yield factor of safety | ≥ 2.00 | 5.67 | Pass |
-| Fracture factor of safety | ≥ 2.00 | 2.03 | Pass, close |
-| Fully reversed fatigue factor of safety | ≥ 1.50 | 2.75 | Pass |
+#### 2. Material used and relevant properties
 
-The first-cut allowable torque is 608.4 in-lbf, governed by fracture. The estimated end force at 600 in-lbf is 23.25 lbf. The idealized beam plus square extrusion has an estimated mass of 2.73 lb and material cost of $2.03; the estimate excludes blends and other CAD details. See the LaTeX calculations above for substitutions and assumptions.
+#### 3. FEM load and boundary-condition diagram
+
+#### 4. FEM maximum-normal-stress contour plot
+
+#### 5. FEM maximum stress and load-point deflection results
+
+#### 6. Weight, cost, recyclability, machinability, and corrosion-resistance summary
 
 #### MATLAB calculation code
 
-This MATLAB script uses the selected dimensions and 4140 material inputs to calculate beam stress and deflection, yield/fracture/fatigue safety factors, allowable torque limits, the governing torque, and an estimated mass and material cost.
+This script calculates beam stress and deflection, yield, fracture and fatigue safety factors, allowable torque limits, the governing torque, and estimated mass and material cost for the selected design.
 
 [Download MATLAB script (.m)](../../assets/socket_wrench_beam_design.m) · [View plain-text code](../../assets/socket_wrench_beam_design.txt)
 
@@ -221,18 +234,6 @@ end
 
 </code></pre>
 </details>
-
-#### 1. CAD images with key dimensions
-
-#### 2. Material used and relevant properties
-
-#### 3. FEM load and boundary-condition diagram
-
-#### 4. FEM maximum-normal-stress contour plot
-
-#### 5. FEM maximum stress and load-point deflection results
-
-#### 6. Weight, cost, recyclability, machinability, and corrosion-resistance summary
 
 ### 5.2.2 Reflection
 
