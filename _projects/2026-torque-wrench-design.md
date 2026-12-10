@@ -44,12 +44,12 @@ The first-cut allowable torque is 608.4 in-lbf, governed by fracture. The estima
 
 This MATLAB script uses the selected dimensions and 4140 material inputs to calculate beam stress and deflection, yield/fracture/fatigue safety factors, allowable torque limits, the governing torque, and an estimated mass and material cost.
 
-[Open or download the MATLAB script](../../assets/socket_wrench_beam_design.m)
+[Download MATLAB script (.m)](../../assets/socket_wrench_beam_design.m) · [View plain-text code](../../assets/socket_wrench_beam_design.txt)
 
 <details>
 <summary>View MATLAB source</summary>
 
-<iframe src="../../assets/socket_wrench_beam_design.m" title="MATLAB torque wrench calculation source" width="100%" height="720" style="border: 1px solid #d1d5db; border-radius: 6px;" loading="lazy"></iframe>
+<iframe src="../../assets/socket_wrench_beam_design.txt" title="MATLAB torque wrench calculation source" width="100%" height="720" style="border: 1px solid #d1d5db; border-radius: 6px;" loading="lazy"></iframe>
 </details>
 
 #### 1. CAD images with key dimensions
