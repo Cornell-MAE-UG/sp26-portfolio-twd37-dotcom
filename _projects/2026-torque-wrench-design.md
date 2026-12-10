@@ -104,8 +104,8 @@ AISI 4140 is a low-alloy chromium-molybdenum steel. Property ranges are from the
 #### 4. FEM maximum-normal-stress contour plot
 
 ![Normal stress Contours]({{ "/assets/images/cont1.png" | relative_url }}){: style="width: 600px; height: auto;" }
-({{ "/assets/images/cont2.png" | relative_url }}){: style="width: 600px; height: auto;" }
-({{ "/assets/images/cont3.png" | relative_url }}){: style="width: 600px; height: auto;" }
+![Normal stress Contours]({{ "/assets/images/cont2.png" | relative_url }}){: style="width: 600px; height: auto;" }
+![Normal stress Contours]({{ "/assets/images/cont3.png" | relative_url }}){: style="width: 600px; height: auto;" }
 
 #### 5. FEM maximum stress and load-point deflection results
 
