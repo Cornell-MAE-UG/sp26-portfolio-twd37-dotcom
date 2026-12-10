@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\newcommand{\ksi}{\,\mathrm{ksi}}
+\newcommand{\inches}{\,\mathrm{in}}
+\newcommand{\inlbf}{\,\mathrm{in\!\cdot\!lbf}}
+\title{Torque Wrench Design\\\large Hand Calculations}
+\author{MAE 3270 -- Fall 2026 Design Project}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+
+\textbf{Calculation scope.} These are first-cut Euler--Bernoulli beam calculations for a rectangular cantilever under a perpendicular end force. The drive is idealized as a fixed support, and the handle is treated as a uniform prismatic beam. The analysis omits drive compliance, the square-drive junction stress concentration, shear deformation, and local contact effects; those are to be checked in FEM.
+
+\section{Baseline design hand calculation}
+The assignment baseline uses $T=600\inlbf$, $L=16\inches$, section depth $h=0.45\inches$, section width $b=0.50\inches$, and $E=32.0\times10^6\,\mathrm{psi}$. Material values are $\sigma_u=370\ksi$, $K_{IC}=15\ksi\sqrt{\mathrm{in}}$, and fully reversed fatigue strength $S_f=150\ksi$ at $10^5$ cycles. The assumed crack depth is $a=0.04\inches$.
+
+\subsection*{Force, section properties, stress, and deflection}
+\begin{align*}
+P &= \frac{T}{L}=\frac{600\,\mathrm{in\!\cdot\!lbf}}{16\,\mathrm{in}}=37.50\,\mathrm{lbf},\\
+I &= \frac{bh^3}{12}=\frac{(0.50)(0.45)^3}{12}=3.7969\times10^{-3}\,\mathrm{in}^4,\\
+S &= \frac{I}{h/2}=\frac{bh^2}{6}=0.016875\,\mathrm{in}^3,\\
+M_{\max}&=PL=T=600\,\mathrm{in\!\cdot\!lbf},\\
+\sigma_{\max}&=\frac{M_{\max}}{S}=\frac{600}{0.016875}=35.56\ksi,\\
+\delta_L&=\frac{PL^3}{3EI}
+=\frac{(37.50)(16)^3}{3(32.0\times10^6)(3.7969\times10^{-3})}
+=0.4214\,\mathrm{in}.
+\end{align*}
+
+\subsection*{Strength, fracture, and fatigue factors of safety}
+Using the ultimate-strength basis in the assignment sample,
+\[
+X_o=\frac{\sigma_u}{\sigma_{\max}}=\frac{370}{35.56}=10.41.
+\]
+For the edge-crack-in-bending approximation, $K_I=Q\sigma_{\max}\sqrt{\pi a}$ with $Q=1.12$ when $a/h<0.3$. Here $a/h=0.04/0.45=0.089$:
+\begin{align*}
+K_I &= (1.12)(35.56)\sqrt{\pi(0.04)}=14.12\,\mathrm{ksi}\sqrt{\mathrm{in}},\\
+X_K &= \frac{K_{IC}}{K_I}=\frac{15}{14.12}=1.06,\\
+X_S &= \frac{S_f}{\sigma_a}=\frac{150}{35.56}=4.22\qquad(R=-1,\ N=10^5\text{ cycles}).
+\end{align*}
+These values reproduce the assignment's baseline sample: $\delta_L\approx0.421$ in, $\sigma_{\max}\approx35.56$ ksi, strength factor $10.4$, fracture factor $1.06$, and fatigue factor $4.22$.
+
+\section{Selected design hand calculation}
+\subsection*{Geometry and material inputs}
+The latest CAD model is a $26\times0.30\times1.22$ in rectangular handle. A $0.375\times0.375$ in square drive is extruded $0.40$ in upward from the broad face at the root. Its footprint starts at the handle root, placing its axis $0.1875$ in from the end. The perpendicular load is applied at the opposite end of the 26 in handle, so the moment arm is
+\[
+L=26-0.1875=25.8125\,\mathrm{in}.
+\]
+The beam section is modeled with bending depth $h=0.30$ in and width $b=1.22$ in.
+
+The selected Granta record is AISI 4140, oil quenched and tempered at $315^\circ$C. Conservative values used are $E=31.3$ Msi, $\sigma_y=186$ ksi, $K_{IC}=26.4$ ksi$\sqrt{\mathrm{in}}$, density $\rho=0.285$ lb/in$^3$, and $S_f=90$ ksi at $10^5$ cycles for $R=-1$. The supplied Granta ranges include $E=30.2$--$31.3$ Msi, yield strength $186$--$229$ ksi, and fracture toughness $26.4$--$49.1$ ksi$\sqrt{\mathrm{in}}$. The fatigue value of 90 ksi is the conservative estimate selected for this design. Use the assignment crack depth $a=0.04$ in; $a/h=0.133<0.3$.
+
+\subsection*{Rated torque response at $T=600$ in-lbf}
+\begin{align*}
+P &= \frac{T}{L}=\frac{600}{25.8125}=23.245\,\mathrm{lbf},\\
+I &= \frac{bh^3}{12}=\frac{(1.22)(0.30)^3}{12}=2.7450\times10^{-3}\,\mathrm{in}^4,\\
+S &= \frac{I}{h/2}=\frac{bh^2}{6}=0.018300\,\mathrm{in}^3,\\
+\sigma_{\max}&=\frac{T}{S}=\frac{600}{0.018300}=32.79\ksi,\\
+\delta_L&=\frac{PL^3}{3EI}
+=\frac{(23.245)(25.8125)^3}{3(31.3\times10^6)(2.7450\times10^{-3})}
+=1.551\,\mathrm{in}.
+\end{align*}
+
+\subsection*{Requirement checks at rated torque}
+For this ductile steel, use yield strength for static failure:
+\[
+X_{o,\mathrm{actual}}=\frac{\sigma_y}{\sigma_{\max}}=\frac{186}{32.79}=5.67\quad(\text{required }X_o\ge2).
+\]
+For fracture,
+\begin{align*}
+K_I &= Q\sigma_{\max}\sqrt{\pi a}
+=(1.12)(32.79)\sqrt{\pi(0.04)}=13.02\,\mathrm{ksi}\sqrt{\mathrm{in}},\\
+X_{K,\mathrm{actual}}&=\frac{K_{IC}}{K_I}=\frac{26.4}{13.02}=2.03\quad(\text{required }X_K\ge2).
+\end{align*}
+For fully reversed fatigue at $10^5$ cycles,
+\[
+X_{S,\mathrm{actual}}=\frac{S_f}{\sigma_a}=\frac{90}{32.79}=2.75\quad(\text{required }X_S\ge1.5).
+\]
+The deflection requirement is $\delta_L\ge1$ in; the beam result is 1.551 in.
+
+\subsection*{Allowable torque from each limit}
+Because nominal stress is linear in torque, the torque limits are
+\begin{align*}
+T_{y,\mathrm{allow}} &= \left(\frac{\sigma_y}{X_o}\right)S
+=\left(\frac{186}{2}\right)(0.018300)(1000)=1701.9\,\mathrm{in\!\cdot\!lbf},\\
+T_{K,\mathrm{allow}} &= \frac{K_{IC}}{X_KQ\sqrt{\pi a}}S
+=608.4\,\mathrm{in\!\cdot\!lbf},\\
+T_{S,\mathrm{allow}} &= \left(\frac{S_f}{X_S}\right)S
+=\left(\frac{90}{1.5}\right)(0.018300)(1000)=1098.0\,\mathrm{in\!\cdot\!lbf}.
+\end{align*}
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Criterion & Required & Hand result at 600 in-lbf & Check\\
+\midrule
+Load-point deflection & $\ge1.00$ in & $1.551$ in & Pass\\
+Yield factor of safety & $\ge2.00$ & $5.67$ & Pass\\
+Fracture factor of safety & $\ge2.00$ & $2.03$ & Pass, close\\
+Fatigue factor of safety & $\ge1.50$ & $2.75$ & Pass\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The governing hand-calculation limit is $T_{\mathrm{allow}}=\min(1701.9,608.4,1098.0)=608.4$ in-lbf, set by fracture. Relative to the required 600 in-lbf, the torque margin is 8.4 in-lbf (1.4\%). The corresponding hand-model load is 23.25 lbf. This is a narrow fracture margin, and the omitted stress concentration where the square drive joins the handle could change the FEM result.
+
+\subsection*{First-cut material mass and cost}
+For the idealized rectangular handle plus square extrusion, excluding blends and any other CAD details,
+\begin{align*}
+V&=(26)(0.30)(1.22)+(0.375)(0.375)(0.40)=9.5723\,\mathrm{in}^3,\\
+W&=\rho V=(0.285)(9.5723)=2.73\,\mathrm{lb},\\
+C&=(2.73)(0.744)=2.03\,\mathrm{USD}.
+\end{align*}
+\end{document}
